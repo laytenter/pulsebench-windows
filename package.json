@@ -19,7 +19,7 @@
     "start": "npm run build && electron .",
     "smoke": "npm run build && electron . --smoke-test",
     "smoke:suite": "npm run build && electron . --suite-smoke-test",
-    "test": "npm run build && node --test dist/tests/*.test.js",
+    "test": "npm run build && node --test dist/tests/*.test.js scripts/packaging.test.cjs",
     "pack:win": "npm run build && electron-builder --win dir",
     "dist:win": "npm run build && electron-builder --win portable"
   },
@@ -51,8 +51,19 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "electron": "^44.2.0",
-    "electron-builder": "^26.0.0",
+    "electron": "^44.13.4",
+    "electron-builder": "^26.18.1",
     "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "app-builder-lib@26.18.1": {
+      "tar": "^8.2.4"
+    },
+    "@electron/rebuild@4.2.1": {
+      "node-gyp": "^13.2.0"
+    }
+  },
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
   }
 }

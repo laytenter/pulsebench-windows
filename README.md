@@ -42,12 +42,12 @@ locally using the steps below.
 
 Requirements:
 
-- Node.js 24 or later
-- npm 11 or later
+- Node.js 24.15.0 or newer in the 24.x line (used by CI), or Node.js 26+
+- npm 11 (tested with 11.21.3)
 - Windows for packaging the portable executable
 
 ```powershell
-npm install
+npm ci
 npm test
 npm start
 ```
@@ -65,6 +65,19 @@ The storage test uses the Windows temporary-folder drive; writes include a flush
 while reads can be served from Windows' cache. Forced termination or power loss
 can leave its temporary file behind. GPU scoring requires hardware WebGL2.
 This performance tool does not measure CPU temperature or certify hardware health.
+
+### Temporary packaging dependencies
+
+The package manifest uses two version-specific npm overrides outside the upstream
+ranges. The Windows builder uses tar 8 for file operations. Electron's rebuild
+tool uses node-gyp 13.2, which understands tar 8's new streaming API and
+requires the newer Node versions above. Do not substitute tar 8 under node-gyp 12.
+
+When updating either parent, check [builder support](https://github.com/electron-userland/electron-builder/issues/10683)
+and [rebuild support](https://github.com/electron/rebuild/pull/1345).
+Remove each override once the corresponding stable parent selects compatible
+versions on its own. Regenerate the lockfile, check `npm ls tar node-gyp`,
+and rerun `npm ci`, `npm test`, the portable build and Windows smoke test.
 
 ## Design and safety notes
 
